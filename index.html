@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f1e1d">
+<title>Sales inbox</title>
+<link rel="icon" href="icon32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="ib" id="app">
+  <header id="top">
+    <h1 class="ib-title">Sales inbox</h1>
+    <p class="ib-lede" id="lede">Loading…</p>
+    <div class="ib-sources" id="sources" aria-label="When each inbox was last read"></div>
+    <div class="ib-refresh" id="refresh" hidden>
+      <button type="button" class="ib-btn ib-btn-dark" id="checkNow">Check now</button>
+      <label class="ib-toggle"><input type="checkbox" id="autoCheck"> Check by itself every 30 min, 7am to 10pm</label>
+      <span class="ib-note" id="checkNote"></span>
+    </div>
+    <nav class="ib-links" aria-label="Open an inbox">
+      <a class="pc-marketplace" href="https://www.facebook.com/marketplace/inbox/" target="_blank" rel="noopener">Marketplace</a>
+      <a class="pc-whatsapp" href="https://web.whatsapp.com/" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="pc-instagram" href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener">Instagram</a>
+      <a class="pc-airbnb" href="https://www.airbnb.co.za/hosting/messages" target="_blank" rel="noopener">Airbnb</a>
+      <a class="pc-yoco" href="https://app.yoco.com/payments/payment-links" target="_blank" rel="noopener">Yoco</a>
+      <a class="pc-facebook" href="https://www.facebook.com/groups/feed/" target="_blank" rel="noopener">Facebook groups</a>
+    </nav>
+  </header>
+
+  <section class="ib-setup" id="setup" hidden>
+    <h2>Connect the Sales Inbox add-on</h2>
+    <p>This page fills itself from a small add-on in your Mac's Chrome. It reads your Marketplace, WhatsApp Web, Instagram and Yoco lists while they're open and never sends or changes anything. Your chats stay in your Chrome; nothing is stored online.</p>
+    <ol>
+      <li>In Chrome, go to <b>chrome://extensions</b> (type it in the address bar).</li>
+      <li>Turn on <b>Developer mode</b>, top right.</li>
+      <li>Click <b>Load unpacked</b> and choose the <b>sales-inbox-addon</b> folder (in the Claude folder in your home folder).</li>
+      <li>Come back to this page and reload it.</li>
+    </ol>
+    <p class="ib-note">On your phone or another browser this page stays empty: the inbox lives in your Mac's Chrome.</p>
+  </section>
+
+  <div class="ib-banner" id="banner" hidden></div>
+
+  <section class="ib-tiles" id="tiles" aria-label="Summary" hidden>
+    <div class="ib-tile ib-tile-hot"><span class="ib-tile-num" id="nHot">—</span><span class="ib-tile-label">Close to paying</span></div>
+    <div class="ib-tile ib-tile-reply"><span class="ib-tile-num" id="nReply">—</span><span class="ib-tile-label">Chats that need your reply</span></div>
+    <div class="ib-tile ib-tile-yoco"><span class="ib-tile-num" id="nOpen">—</span><span class="ib-tile-label">Unpaid Yoco links (current)</span></div>
+  </section>
+
+  <nav class="ib-tabs" role="tablist" aria-label="Sections" id="tabs" hidden>
+    <button type="button" role="tab" class="t1" data-tab="p1">Close to paying <span class="ib-tabn" data-n="1"></span></button>
+    <button type="button" role="tab" class="t2" data-tab="p2">Reply <span class="ib-tabn" data-n="2"></span></button>
+    <button type="button" role="tab" data-tab="p3">Warm <span class="ib-tabn" data-n="3"></span></button>
+    <button type="button" role="tab" data-tab="p4">Cold <span class="ib-tabn" data-n="4"></span></button>
+    <button type="button" role="tab" data-tab="p5">Leave <span class="ib-tabn" data-n="5"></span></button>
+    <button type="button" role="tab" class="t2" data-tab="tray" id="trayTab" hidden>New chats <span class="ib-tabn" data-n="tray"></span></button>
+    <button type="button" role="tab" class="pc-yoco" data-tab="yoco">Yoco links</button>
+    <button type="button" role="tab" class="pc-facebook" data-tab="groups">FB groups</button>
+    <button type="button" role="tab" data-tab="more">More</button>
+  </nav>
+
+  <div class="ib-filter" role="group" aria-label="Show platform" id="filter" hidden>
+    <span class="ib-filter-label">Show</span>
+    <button type="button" data-platform="" aria-pressed="true">All</button>
+    <button type="button" class="pc-marketplace" data-platform="Marketplace" aria-pressed="false">Marketplace</button>
+    <button type="button" class="pc-whatsapp" data-platform="WhatsApp" aria-pressed="false">WhatsApp</button>
+    <button type="button" class="pc-instagram" data-platform="Instagram" aria-pressed="false">Instagram</button>
+    <button type="button" class="pc-airbnb" data-platform="Airbnb" aria-pressed="false">Airbnb</button>
+  </div>
+
+  <section id="panels"></section>
+
+  <p class="ib-foot" id="foot" hidden>The add-on reads each inbox while it's open in Chrome on your Mac, and checks by itself every 30 minutes if you leave that on. Priorities follow simple rules (they wrote last = reply; a Yoco link = close to paying). A note you add stays until they write again.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
